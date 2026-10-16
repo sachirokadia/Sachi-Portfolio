@@ -1,0 +1,219 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============ base ============ */
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-snap-type: y proximity;
+}
+
+body {
+  @apply bg-deep text-white font-body;
+  font-size: 20px; /* VT323 stays readable at 20px+ */
+  line-height: 1.35;
+  overflow-x: hidden;
+}
+
+@media (pointer: fine) {
+  body,
+  a,
+  button,
+  [role='button'] {
+    cursor:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpath d='M3 1 L3 15 L7.5 11.5 L10 16.5 L12.5 15.5 L10 10.5 L15 10.5 Z' fill='%23FFFFFF' stroke='%23111111' stroke-width='2'/%3E%3C/svg%3E")
+        3 1,
+      auto;
+  }
+}
+
+:focus-visible {
+  outline: 3px solid #ffe14d;
+  outline-offset: 3px;
+}
+
+/* ============ chunky pixel titles ============ */
+.px-title {
+  font-family: 'Press Start 2P', monospace;
+  color: #ffe14d;
+  text-shadow:
+    -3px -3px 0 #3d1666, 3px -3px 0 #3d1666, -3px 3px 0 #3d1666, 3px 3px 0 #3d1666,
+    -3px 0 0 #3d1666, 3px 0 0 #3d1666, 0 -3px 0 #3d1666, 0 3px 0 #3d1666,
+    6px 6px 0 #2a0f4d;
+  letter-spacing: 0.02em;
+  line-height: 1.25;
+}
+
+/* neon-outline titles (final screens) */
+.neon-pink {
+  font-family: 'Press Start 2P', monospace;
+  color: #ff4fa3;
+  text-shadow:
+    0 0 8px rgba(255, 79, 163, 0.9),
+    0 0 28px rgba(255, 79, 163, 0.55),
+    4px 4px 0 #36e7e0;
+  animation: px-flicker 3.4s infinite;
+}
+.neon-cyan {
+  font-family: 'Press Start 2P', monospace;
+  color: #36e7e0;
+  text-shadow:
+    0 0 8px rgba(54, 231, 224, 0.9),
+    0 0 28px rgba(54, 231, 224, 0.55),
+    4px 4px 0 #ff4fa3;
+}
+
+/* ============ pixel buttons ============ */
+.px-btn {
+  font-family: 'Press Start 2P', monospace;
+  border: 4px solid #111;
+  box-shadow:
+    inset -4px -4px 0 0 rgba(0, 0, 0, 0.28),
+    inset 4px 4px 0 0 rgba(255, 255, 255, 0.35);
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.35);
+  transition: transform 0.06s steps(2), box-shadow 0.06s steps(2);
+  user-select: none;
+}
+.px-btn:hover {
+  filter: brightness(1.08);
+}
+.px-btn:active,
+.px-btn.pressed {
+  transform: translate(3px, 3px);
+  box-shadow: inset 4px 4px 0 0 rgba(0, 0, 0, 0.28);
+}
+.px-btn:disabled {
+  filter: grayscale(0.6) brightness(0.85);
+}
+.btn-orange { background: #f4a24a; color: #111; text-shadow: 2px 2px 0 rgba(255, 255, 255, 0.35); }
+.btn-green { background: #5fad3e; color: #fff; }
+.btn-pink { background: #ff4fa3; color: #fff; }
+.btn-blue { background: #3e6fe0; color: #fff; }
+.btn-grey { background: #c0c0c0; color: #111; text-shadow: none; }
+
+/* ============ retro OS dialog ============ */
+.px-window {
+  background: #c0c0c0;
+  border: 4px solid #111;
+  box-shadow:
+    inset 3px 3px 0 #ffffff,
+    inset -3px -3px 0 #7a7a7a,
+    10px 10px 0 rgba(0, 0, 0, 0.3);
+}
+.px-titlebar {
+  background: linear-gradient(90deg, #1b1bb3, #4a4ad8);
+  color: #fff;
+  font-family: 'Press Start 2P', monospace;
+}
+
+/* ============ speech bubbles (pixel-cut corners) ============ */
+.px-notch {
+  clip-path: polygon(
+    8px 0, calc(100% - 8px) 0, calc(100% - 8px) 8px, 100% 8px,
+    100% calc(100% - 8px), calc(100% - 8px) calc(100% - 8px), calc(100% - 8px) 100%,
+    8px 100%, 8px calc(100% - 8px), 0 calc(100% - 8px),
+    0 8px, 8px 8px
+  );
+}
+.px-bubble {
+  background: #111;
+  padding: 5px; /* the visible black border */
+}
+.px-bubble-inner {
+  background: #fff;
+  color: #111;
+}
+
+/* ============ game window frame (desktop) ============ */
+.game-window {
+  border: 6px solid #111;
+  background: rgba(58, 21, 94, 0.55);
+  box-shadow:
+    0 0 0 4px #2a0f4d,
+    14px 14px 0 rgba(0, 0, 0, 0.28);
+}
+
+/* ============ halftone dither in corners ============ */
+.dither {
+  background-image: radial-gradient(rgba(0, 0, 0, 0.25) 1.2px, transparent 1.7px);
+  background-size: 9px 9px;
+}
+.dither-tl {
+  -webkit-mask-image: radial-gradient(circle at top left, black 20%, transparent 68%);
+  mask-image: radial-gradient(circle at top left, black 20%, transparent 68%);
+}
+.dither-br {
+  -webkit-mask-image: radial-gradient(circle at bottom right, black 20%, transparent 68%);
+  mask-image: radial-gradient(circle at bottom right, black 20%, transparent 68%);
+}
+
+/* ============ sprite animation ============ */
+.px-anim .px-f1 { animation: px-frameswap 0.55s steps(1) infinite; }
+@keyframes px-frameswap {
+  0% { opacity: 1; }
+  50% { opacity: 0; }
+  100% { opacity: 1; }
+}
+.px-bob { animation: px-bob 1.1s steps(2) infinite; }
+@keyframes px-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.cloud-drift { animation: px-drift linear infinite; }
+@keyframes px-drift {
+  from { transform: translateX(-30vw); }
+  to { transform: translateX(115vw); }
+}
+.px-blink { animation: px-blink 1.2s steps(1) infinite; }
+@keyframes px-blink {
+  0%, 60% { opacity: 1; }
+  61%, 100% { opacity: 0; }
+}
+@keyframes px-flicker {
+  0%, 100% { opacity: 1; }
+  91% { opacity: 1; }
+  92% { opacity: 0.55; }
+  93% { opacity: 1; }
+  95% { opacity: 0.7; }
+  96% { opacity: 1; }
+}
+
+/* pixel wipe transition rows */
+.wipe-row { transform: scaleX(0); }
+.wipe-cover .wipe-row { animation: px-wipe-in 0.32s steps(7) forwards; }
+.wipe-reveal .wipe-row { animation: px-wipe-out 0.38s steps(7) forwards; }
+@keyframes px-wipe-in {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes px-wipe-out {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+
+/* bush rustle shake */
+@keyframes px-shake {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  25% { transform: translateX(-4px) rotate(-1.5deg); }
+  50% { transform: translateX(4px) rotate(0deg); }
+  75% { transform: translateX(-3px) rotate(1.5deg); }
+}
+.px-shake { animation: px-shake 0.3s steps(3) 2; }
+
+/* ============ reduced motion: kill ALL of it ============ */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .px-anim .px-f1 { display: none; }
+  .neon-pink { animation: none; }
+}
