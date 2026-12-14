@@ -37,8 +37,7 @@ export function MenuScreen({ goTo, openMenu }: GameScreenProps) {
             variant="orange"
             className="w-64 md:w-72"
             href="/resume.pdf"
-            newTab
-            ariaLabel="View resume PDF (opens in a new tab)"
+            ariaLabel="View resume PDF"
           >
             RESUME
           </PixelButton>
