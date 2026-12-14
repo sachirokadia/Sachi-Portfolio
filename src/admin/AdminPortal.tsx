@@ -7,13 +7,10 @@ import { isContentData, type ContentData } from '../data/content';
  * Admin portal (#/admin): edit every piece of portfolio content in forms
  * and save it straight to public/content.json in the GitHub repo. The live
  * site reads that file, so changes appear in about a minute — no code, no
- * redeploy. Auth is a fine-grained GitHub token (Contents read+write on
- * the Sachi-Portfolio repo only), kept in this browser's localStorage.
+ * redeploy. Auth is Sign in with GitHub (OAuth via /api/auth/*); the
+ * session token stays in an httpOnly cookie, and the API routes only ever
+ * touch that one file, only for the owner's account.
  */
-
-const REPO = 'sachirokadia/Sachi-Portfolio';
-const API = `https://api.github.com/repos/${REPO}`;
-const TOKEN_KEY = 'px-admin-token';
 
 function b64encodeUtf8(s: string): string {
   const bytes = new TextEncoder().encode(s);
@@ -154,76 +151,65 @@ const slug = (s: string) =>
     .replace(/^-|-$/g, '') || 'category';
 
 /* ---------- main portal ---------- */
+type AuthState = 'checking' | 'signed-out' | 'signed-in';
+
+const ERROR_TEXT: Record<string, string> = {
+  'not-owner': 'That GitHub account is not the site owner, so sign-in was refused.',
+  'not-configured': 'GitHub sign-in is not set up yet.',
+  'state-mismatch': 'Sign-in expired or was interrupted. Try again.',
+  'token-exchange': 'GitHub sign-in failed. Try again.',
+};
+
 export function AdminPortal() {
-  const [token, setToken] = useState<string>(() => localStorage.getItem(TOKEN_KEY) ?? '');
-  const [tokenInput, setTokenInput] = useState('');
+  const [auth, setAuth] = useState<AuthState>('checking');
+  const [configured, setConfigured] = useState(true);
   const [draft, setDraft] = useState<ContentData | null>(null);
   const [sha, setSha] = useState('');
   const [dirty, setDirty] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [message, setMessage] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null);
+  const [message, setMessage] = useState<{ kind: 'ok' | 'err'; text: string } | null>(() => {
+    const m = window.location.hash.match(/[?&]error=([^&]+)/);
+    const text = m ? ERROR_TEXT[decodeURIComponent(m[1])] : undefined;
+    return text ? { kind: 'err', text } : null;
+  });
 
-  const headers = useCallback(
-    (t: string) => ({
-      Authorization: `Bearer ${t}`,
-      Accept: 'application/vnd.github+json',
-    }),
-    [],
-  );
-
-  const load = useCallback(
-    async (t: string) => {
-      setBusy(true);
-      setMessage(null);
-      try {
-        const repoRes = await fetch(API, { headers: headers(t) });
-        if (!repoRes.ok) throw new Error('token');
-        const repo = (await repoRes.json()) as { permissions?: { push?: boolean } };
-        if (!repo.permissions?.push) throw new Error('token');
-
-        const fileRes = await fetch(`${API}/contents/public/content.json`, {
-          headers: headers(t),
-        });
-        if (!fileRes.ok) throw new Error('load');
-        const file = (await fileRes.json()) as { sha: string; content: string };
-        const parsed: unknown = JSON.parse(b64decodeUtf8(file.content));
-        if (!isContentData(parsed)) throw new Error('shape');
-        setDraft(parsed);
-        setSha(file.sha);
-        setDirty(false);
-      } catch (e) {
-        const kind = e instanceof Error ? e.message : '';
-        if (kind === 'token') {
-          localStorage.removeItem(TOKEN_KEY);
-          setToken('');
-          setMessage({
-            kind: 'err',
-            text: 'That token was rejected. It needs Contents read+write access to the Sachi-Portfolio repo.',
-          });
-        } else {
-          setMessage({ kind: 'err', text: 'Could not load the current content. Try again.' });
-        }
-      } finally {
-        setBusy(false);
+  const load = useCallback(async () => {
+    setBusy(true);
+    try {
+      const res = await fetch('/api/content');
+      if (res.status === 401) {
+        setAuth('signed-out');
+        return;
       }
-    },
-    [headers],
-  );
+      if (!res.ok) throw new Error('load');
+      const file = (await res.json()) as { sha: string; content: string };
+      const parsed: unknown = JSON.parse(b64decodeUtf8(file.content));
+      if (!isContentData(parsed)) throw new Error('shape');
+      setDraft(parsed);
+      setSha(file.sha);
+      setDirty(false);
+      setAuth('signed-in');
+    } catch {
+      setMessage({ kind: 'err', text: 'Could not load the current content. Try again.' });
+    } finally {
+      setBusy(false);
+    }
+  }, []);
 
   useEffect(() => {
-    if (token) void load(token);
-  }, [token, load]);
+    fetch('/api/auth/me')
+      .then((r) => r.json())
+      .then((me: { configured: boolean; signedIn: boolean }) => {
+        setConfigured(me.configured);
+        if (me.signedIn) void load();
+        else setAuth('signed-out');
+      })
+      .catch(() => setAuth('signed-out'));
+  }, [load]);
 
-  const connect = () => {
-    const t = tokenInput.trim();
-    if (!t) return;
-    localStorage.setItem(TOKEN_KEY, t);
-    setToken(t);
-  };
-
-  const logout = () => {
-    localStorage.removeItem(TOKEN_KEY);
-    setToken('');
+  const logout = async () => {
+    await fetch('/api/auth/logout', { method: 'POST' }).catch(() => {});
+    setAuth('signed-out');
     setDraft(null);
     setMessage(null);
   };
@@ -248,14 +234,10 @@ export function AdminPortal() {
         return next;
       });
       const body = JSON.stringify(clean, null, 2) + '\n';
-      const res = await fetch(`${API}/contents/public/content.json`, {
+      const res = await fetch('/api/content', {
         method: 'PUT',
-        headers: { ...headers(token), 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          message: 'Update portfolio content via admin portal',
-          content: b64encodeUtf8(body),
-          sha,
-        }),
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ sha, content: b64encodeUtf8(body) }),
       });
       if (res.status === 409) {
         setMessage({
@@ -264,9 +246,14 @@ export function AdminPortal() {
         });
         return;
       }
+      if (res.status === 401) {
+        setAuth('signed-out');
+        setMessage({ kind: 'err', text: 'Your session expired. Sign in again.' });
+        return;
+      }
       if (!res.ok) throw new Error(String(res.status));
-      const out = (await res.json()) as { content?: { sha?: string } };
-      if (out.content?.sha) setSha(out.content.sha);
+      const out = (await res.json()) as { sha?: string | null };
+      if (out.sha) setSha(out.sha);
       setDirty(false);
       setMessage({
         kind: 'ok',
@@ -280,7 +267,7 @@ export function AdminPortal() {
   };
 
   /* ---------- login ---------- */
-  if (!token || !draft) {
+  if (auth !== 'signed-in' || !draft) {
     return (
       <main className="flex min-h-dvh items-center justify-center bg-deep p-4">
         <div className="w-full max-w-lg">
@@ -290,24 +277,9 @@ export function AdminPortal() {
           <DialogWindow title="LOGIN">
             <div className="flex flex-col gap-4">
               <p className="text-pxink" style={{ fontSize: 21, lineHeight: 1.3 }}>
-                Paste your GitHub token to edit the portfolio. It needs{' '}
-                <strong>Contents: read and write</strong> on the{' '}
-                <strong>Sachi-Portfolio</strong> repo only. The token stays in this
-                browser — treat it like a password.
+                Sign in with your GitHub account to edit the portfolio. Only the
+                site owner's account can make changes.
               </p>
-              <Field label="GITHUB TOKEN">
-                <input
-                  type="password"
-                  className={inputCls}
-                  style={inputStyle}
-                  value={tokenInput}
-                  placeholder="github_pat_…"
-                  onChange={(e) => setTokenInput(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter') connect();
-                  }}
-                />
-              </Field>
               {message && (
                 <p
                   className={message.kind === 'err' ? 'text-red-700' : 'text-green-700'}
@@ -317,9 +289,19 @@ export function AdminPortal() {
                   {message.text}
                 </p>
               )}
-              <PixelButton variant="green" onClick={connect} disabled={busy || !tokenInput.trim()}>
-                {busy ? 'CONNECTING…' : 'CONNECT'}
-              </PixelButton>
+              {auth === 'checking' ? (
+                <p className="text-center font-pixel text-[10px] text-pxink/70">
+                  CHECKING SESSION…
+                </p>
+              ) : configured ? (
+                <PixelButton variant="green" href="/api/auth/login">
+                  SIGN IN WITH GITHUB
+                </PixelButton>
+              ) : (
+                <p className="text-pxink" style={{ fontSize: 20 }} role="alert">
+                  GitHub sign-in still needs its one-time setup before it can be used.
+                </p>
+              )}
               <a
                 href="#"
                 className="text-center font-pixel text-[10px] text-pxink/70 underline-offset-4 hover:underline"
