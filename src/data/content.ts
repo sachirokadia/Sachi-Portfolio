@@ -100,47 +100,6 @@ export interface Project {
 export const projects: Project[] = [
   {
     level: 1,
-    title: 'JanMind',
-    tech: ['React', 'TypeScript'],
-    bullets: [
-      'Civic intelligence platform for citizen complaints with AI-powered analysis of government administration.',
-      'Glassmorphism UI with an Indian civic visual language. Built for Smart India Hackathon; team cleared the college-level round.',
-    ],
-    github: 'https://github.com/Maher-Bhatt/Civic-Sathi',
-    demo: 'https://janmind-public.vercel.app',
-  },
-  {
-    level: 2,
-    title: 'SocioTrack',
-    tech: ['React', 'TypeScript', 'Node.js', 'Express.js', 'MongoDB'],
-    bullets: [
-      'Residential society management system (complaints, technician assignment, notices and alerts) replacing WhatsApp coordination.',
-      'JWT auth with bcrypt and role-based access for residents, administrators and technicians; built in a two-person team.',
-    ],
-  },
-  {
-    level: 3,
-    title: 'FinGame',
-    tech: ['React', 'TypeScript', 'Node.js', 'Express', 'Prisma', 'SQLite', 'Tailwind CSS'],
-    bullets: [
-      'Gamified personal finance tracker — turn saving money into an RPG-style quest.',
-      'JWT auth, dashboard with daily budget, quest log and recent expenses, quests page with level map and badge hall of fame, weekly spending charts (Recharts); local SQLite database via Prisma.',
-    ],
-    github: 'https://github.com/sachirokadia/FinGame',
-    demo: 'https://fingame-front.onrender.com/',
-  },
-  {
-    level: 4,
-    title: 'BookVault',
-    tech: ['Laravel 10', 'PHP', 'MySQL', 'Bootstrap', 'jQuery'],
-    bullets: [
-      'Library management system built as a capstone project for ITM (SLS) Baroda University.',
-      'Handles books, categories, members and book issues/returns, with a dashboard and login; Bootstrap/jQuery front end with an "Emerald & Parchment" theme.',
-    ],
-    github: 'https://github.com/sachirokadia/BookVault',
-  },
-  {
-    level: 5,
     title: 'SignSpeak-AI',
     tech: ['React', 'TypeScript', 'MediaPipe', 'ONNX Runtime'],
     bullets: [
@@ -151,7 +110,7 @@ export const projects: Project[] = [
     demo: 'https://signspeak-ai-sachirokadia23-3354s-projects.vercel.app',
   },
   {
-    level: 6,
+    level: 2,
     title: 'StudyGen-AI',
     tech: ['React', 'TypeScript', 'Node.js', 'Express', 'Neon Postgres', 'Groq AI'],
     bullets: [
@@ -159,7 +118,48 @@ export const projects: Project[] = [
       'Renders live mermaid diagrams in explanations; shipped as a signed Android APK via Capacitor; live on Vercel.',
     ],
     github: 'https://github.com/sachirokadia/studygen-ai',
-    demo: 'https://studygen-m6dbrrz0i-sachirokadia23-3354s-projects.vercel.app',
+    demo: 'https://studygen-ai-sachirokadia23-3354s-projects.vercel.app',
+  },
+  {
+    level: 3,
+    title: 'JanMind',
+    tech: ['React', 'TypeScript'],
+    bullets: [
+      'Civic intelligence platform for citizen complaints with AI-powered analysis of government administration.',
+      'Glassmorphism UI with an Indian civic visual language. Built for Smart India Hackathon; team cleared the college-level round.',
+    ],
+    github: 'https://github.com/Maher-Bhatt/Civic-Sathi',
+    demo: 'https://janmind-public.vercel.app',
+  },
+  {
+    level: 4,
+    title: 'FinGame',
+    tech: ['React', 'TypeScript', 'Node.js', 'Express', 'Prisma', 'SQLite', 'Tailwind CSS'],
+    bullets: [
+      'Gamified personal finance tracker — turn saving money into an RPG-style quest.',
+      'JWT auth, dashboard with daily budget, quest log and recent expenses, quests page with level map and badge hall of fame, weekly spending charts (Recharts); local SQLite database via Prisma.',
+    ],
+    github: 'https://github.com/sachirokadia/FinGame',
+    demo: 'https://fingame-front.onrender.com/',
+  },
+  {
+    level: 5,
+    title: 'SocioTrack',
+    tech: ['React', 'TypeScript', 'Node.js', 'Express.js', 'MongoDB'],
+    bullets: [
+      'Residential society management system (complaints, technician assignment, notices and alerts) replacing WhatsApp coordination.',
+      'JWT auth with bcrypt and role-based access for residents, administrators and technicians; built in a two-person team.',
+    ],
+  },
+  {
+    level: 6,
+    title: 'BookVault',
+    tech: ['Laravel 10', 'PHP', 'MySQL', 'Bootstrap', 'jQuery'],
+    bullets: [
+      'Library management system built as a capstone project for ITM (SLS) Baroda University.',
+      'Handles books, categories, members and book issues/returns, with a dashboard and login; Bootstrap/jQuery front end with an "Emerald & Parchment" theme.',
+    ],
+    github: 'https://github.com/sachirokadia/BookVault',
   },
 ];
 

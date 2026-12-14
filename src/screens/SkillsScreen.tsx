@@ -10,7 +10,7 @@ import type { GameScreenProps } from '../nav';
 
 /** Screen 5 — CHOOSE YOUR CHARACTER: one sprite per skill category. */
 export function SkillsScreen(_props: GameScreenProps) {
-  const [selected, setSelected] = useState(skillCategories[0].id);
+  const [selected, setSelected] = useState('frontend');
   const { play } = useSoundFX();
   const active =
     skillCategories.find((c) => c.id === selected) ?? skillCategories[0];

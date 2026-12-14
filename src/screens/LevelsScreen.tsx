@@ -41,29 +41,26 @@ export function LevelsScreen(_props: GameScreenProps) {
           label="Hero walking through the project levels"
         />
 
-        <div className="flex flex-col items-center gap-5 md:flex-row md:items-stretch md:overflow-x-auto md:snap-x md:pb-4 md:pt-1">
+        <div className="grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {projects.map((p, i) =>
             reduce ? (
-              <div key={p.level} className="flex shrink-0 snap-center justify-center">
+              <div key={p.level} className="flex h-full">
                 <ProjectCard project={p} />
               </div>
             ) : (
               <motion.div
                 key={p.level}
-                className="flex shrink-0 snap-center justify-center"
-                initial={{ opacity: 0, x: 48 }}
-                whileInView={{ opacity: 1, x: 0 }}
+                className="flex h-full"
+                initial={{ opacity: 0, y: 32 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-40px' }}
-                transition={{ duration: 0.45, delay: i * 0.08, ease: 'easeOut' }}
+                transition={{ duration: 0.45, delay: (i % 3) * 0.08, ease: 'easeOut' }}
               >
                 <ProjectCard project={p} />
               </motion.div>
             ),
           )}
         </div>
-        <p className="mt-4 hidden text-center text-white/60 md:block" style={{ fontSize: 18 }}>
-          (scroll sideways to walk further down the street)
-        </p>
       </Reveal>
     </Screen>
   );

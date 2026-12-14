@@ -56,6 +56,9 @@ export function HelloScreen(_props: GameScreenProps) {
           <span className="border-2 border-pxink bg-panel px-3 py-1 font-pixel text-[9px] text-pxcyan">
             SEEKING: SOFTWARE DEV INTERNSHIPS
           </span>
+          <span className="border-2 border-pxink bg-panel px-3 py-1 font-pixel text-[9px] text-pxpink">
+            OPEN TO: REMOTE INTERNSHIPS
+          </span>
         </div>
       </Reveal>
     </Screen>

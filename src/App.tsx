@@ -3,6 +3,8 @@ import { useReducedMotion } from 'motion/react';
 import { SoundProvider, useSoundFX } from './sound';
 import { WipeOverlay, type WipePhase } from './components/WipeOverlay';
 import { SectionMenu } from './components/SectionMenu';
+import { PixelSprite } from './components/PixelArt';
+import { coin } from './sprites/art';
 import { SCREEN_IDS, type GameScreenProps } from './nav';
 import { TitleScreen } from './screens/TitleScreen';
 import { ReadyScreen } from './screens/ReadyScreen';
@@ -37,10 +39,35 @@ function SoundToggle() {
 
 function Site() {
   const reduce = useReducedMotion();
+  const { play } = useSoundFX();
   const [wipe, setWipe] = useState<WipePhase>('idle');
   const [menuOpen, setMenuOpen] = useState(false);
   const [active, setActive] = useState<string>('title');
+  const [coinRain, setCoinRain] = useState(0);
   const wiping = useRef(false);
+  const konami = useRef(0);
+
+  /* Konami code easter egg: ↑↑↓↓←→←→BA rains coins. */
+  useEffect(() => {
+    const CODE = [
+      'ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown',
+      'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a',
+    ];
+    const onKey = (e: KeyboardEvent) => {
+      const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+      konami.current = key === CODE[konami.current] ? konami.current + 1 : key === CODE[0] ? 1 : 0;
+      if (konami.current === CODE.length) {
+        konami.current = 0;
+        setCoinRain((n) => n + 1);
+        play('coin');
+        window.setTimeout(() => play('coin'), 350);
+        window.setTimeout(() => play('coin'), 700);
+        window.setTimeout(() => setCoinRain(0), 4200);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [play]);
 
   /** Pixel-wipe to a screen (plain scroll when reduced motion is on). */
   const goTo = useCallback(
@@ -172,6 +199,32 @@ function Site() {
 
       <SectionMenu open={menuOpen} onClose={() => setMenuOpen(false)} goTo={goTo} />
       <WipeOverlay phase={wipe} />
+
+      {/* Konami coin rain */}
+      {coinRain > 0 && (
+        <div
+          key={coinRain}
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 z-[90] overflow-hidden"
+        >
+          {Array.from({ length: 36 }, (_, i) => (
+            <span
+              key={i}
+              className="px-coin-fall absolute top-0"
+              style={{
+                left: `${(i * 97) % 100}%`,
+                animationDuration: `${1.6 + ((i * 37) % 10) / 6}s`,
+                animationDelay: `${((i * 53) % 12) / 10}s`,
+              }}
+            >
+              <PixelSprite def={coin} px={3} animated />
+            </span>
+          ))}
+          <p className="absolute inset-x-0 top-24 text-center font-pixel text-sm text-pxyellow [text-shadow:3px_3px_0_#111]">
+            ★ 30 LIVES ★
+          </p>
+        </div>
+      )}
     </>
   );
 }

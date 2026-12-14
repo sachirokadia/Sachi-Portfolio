@@ -57,52 +57,45 @@ export function GameOverScreen(_props: GameScreenProps) {
         </div>
 
         {!done ? (
-          <div className="mt-8" aria-live="polite">
-            <p className="font-pixel text-sm text-white">CONTINUE?</p>
-            <p className="mt-3 font-pixel text-4xl text-pxyellow" aria-label={`${count} seconds`}>
-              {count}
+          <div className="mt-8" aria-hidden="true">
+            <p className="font-pixel text-sm text-white">
+              CONTINUE? <span className="text-pxyellow">{count}</span>
             </p>
-            <button
-              type="button"
-              onClick={() => setDone(true)}
-              className="mt-6 font-pixel text-[10px] text-pxcyan underline underline-offset-4"
-            >
-              SKIP ▸
-            </button>
           </div>
         ) : (
-          <Reveal className="mt-8 flex w-full max-w-xl flex-col items-center">
-            <p className="text-2xl text-white md:text-3xl">
-              Time's up… just kidding. The game never ends — let's talk.
-            </p>
-            <div className="mt-6 flex flex-wrap justify-center gap-4">
-              <PixelButton variant="pink" href={`mailto:${EMAIL}`} sfx="coin">
-                EMAIL
-              </PixelButton>
-              <PixelButton variant="blue" href={LINKEDIN_URL} newTab sfx="coin">
-                LINKEDIN
-              </PixelButton>
-              <PixelButton
-                variant="grey"
-                href={`https://github.com/${GITHUB_USERNAME}`}
-                newTab
-                sfx="coin"
-              >
-                GITHUB
-              </PixelButton>
-            </div>
-            <PixelButton
-              variant="green"
-              href={`mailto:${EMAIL}?subject=${encodeURIComponent(
-                'Internship opportunity for Sachi Rokadia',
-              )}`}
-              sfx="select"
-              className="mt-6"
-            >
-              ▸ PRESS START TO HIRE ME ◂
-            </PixelButton>
-          </Reveal>
+          <p className="mt-8 max-w-xl text-2xl text-white md:text-3xl">
+            Time's up… just kidding. The game never ends — let's talk.
+          </p>
         )}
+
+        <Reveal className="mt-6 flex w-full max-w-xl flex-col items-center">
+          <div className="flex flex-wrap justify-center gap-4">
+            <PixelButton variant="pink" href={`mailto:${EMAIL}`} sfx="coin">
+              EMAIL
+            </PixelButton>
+            <PixelButton variant="blue" href={LINKEDIN_URL} newTab sfx="coin">
+              LINKEDIN
+            </PixelButton>
+            <PixelButton
+              variant="grey"
+              href={`https://github.com/${GITHUB_USERNAME}`}
+              newTab
+              sfx="coin"
+            >
+              GITHUB
+            </PixelButton>
+          </div>
+          <PixelButton
+            variant="green"
+            href={`mailto:${EMAIL}?subject=${encodeURIComponent(
+              'Internship opportunity for Sachi Rokadia',
+            )}`}
+            sfx="select"
+            className="mt-6"
+          >
+            ▸ PRESS START TO HIRE ME ◂
+          </PixelButton>
+        </Reveal>
 
         <footer className="mt-12">
           <p className="px-title text-sm md:text-base">Thanks for playing!</p>

@@ -17,7 +17,7 @@ export function ProjectCard({ project }: { project: Project }) {
     return (
       <article
         aria-label={`${project.title}: locked level`}
-        className="h-full w-72 shrink-0 snap-center border-4 border-pxink bg-deepdark/90 px-notch p-5 text-center transition-transform duration-150 hover:-translate-y-1.5 md:w-80"
+        className="h-full w-full border-4 border-pxink bg-deepdark/90 px-notch p-5 text-center transition-transform duration-150 hover:-translate-y-1.5"
       >
         <div className="flex h-full flex-col items-center justify-center">
           <div className="mb-2 font-pixel text-[10px] text-pxpink">LEVEL {project.level}</div>
@@ -37,7 +37,7 @@ export function ProjectCard({ project }: { project: Project }) {
   return (
     <article
       aria-label={`Level ${project.level}: ${project.title}`}
-      className="px-bubble px-notch h-full w-72 shrink-0 snap-center transition-transform duration-150 hover:-translate-y-1.5 md:w-80"
+      className="px-bubble px-notch h-full w-full transition-transform duration-150 hover:-translate-y-1.5"
     >
       <div className="px-bubble-inner px-notch flex h-full flex-col p-5">
         <div className="font-pixel text-[10px]">
