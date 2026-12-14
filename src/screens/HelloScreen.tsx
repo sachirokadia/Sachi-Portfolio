@@ -5,11 +5,12 @@ import { PixelSprite } from '../components/PixelArt';
 import { SpeechBubble } from '../components/SpeechBubble';
 import { NightSkyline, BrickGround } from '../components/scenery';
 import { hero } from '../sprites/art';
-import { profile } from '../data/content';
+import { useContent } from '../data/ContentProvider';
 import type { GameScreenProps } from '../nav';
 
 /** Screen 4 — HELLO: night skyline, moon, hero with a typed-out about bubble. */
 export function HelloScreen(_props: GameScreenProps) {
+  const { profile } = useContent();
   const bubbleRef = useRef<HTMLDivElement>(null);
   const inView = useInView(bubbleRef, { once: true, margin: '-80px' });
 

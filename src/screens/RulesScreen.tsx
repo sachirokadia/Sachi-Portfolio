@@ -4,7 +4,7 @@ import { PixelSprite } from '../components/PixelArt';
 import { GrassStrip, Bush } from '../components/scenery';
 import { invader, ghost, cat } from '../sprites/art';
 import { useSoundFX } from '../sound';
-import { rules } from '../data/content';
+import { useContent } from '../data/ContentProvider';
 import type { GameScreenProps } from '../nav';
 
 /**
@@ -99,6 +99,7 @@ function PeekBush({
 
 /** Screen 6 — RULES! How I work, with critters hiding in the bushes. */
 export function RulesScreen(_props: GameScreenProps) {
+  const { rules } = useContent();
   return (
     <Screen
       id="rules"

@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from 'motion/react';
 import { SoundProvider, useSoundFX } from './sound';
+import { ContentProvider } from './data/ContentProvider';
 import { WipeOverlay, type WipePhase } from './components/WipeOverlay';
 import { SectionMenu } from './components/SectionMenu';
 import { PixelSprite } from './components/PixelArt';
@@ -229,10 +230,40 @@ function Site() {
   );
 }
 
+const AdminPortal = lazy(() =>
+  import('./admin/AdminPortal').then((m) => ({ default: m.AdminPortal })),
+);
+
 export default function App() {
+  const [isAdmin, setIsAdmin] = useState(
+    () => window.location.hash.replace(/\/$/, '') === '#/admin',
+  );
+
+  useEffect(() => {
+    const onHash = () => setIsAdmin(window.location.hash.replace(/\/$/, '') === '#/admin');
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
+
+  if (isAdmin) {
+    return (
+      <Suspense
+        fallback={
+          <div className="flex min-h-dvh items-center justify-center bg-deep">
+            <p className="font-pixel text-xs text-white">LOADING ADMIN…</p>
+          </div>
+        }
+      >
+        <AdminPortal />
+      </Suspense>
+    );
+  }
+
   return (
     <SoundProvider>
-      <Site />
+      <ContentProvider>
+        <Site />
+      </ContentProvider>
     </SoundProvider>
   );
 }

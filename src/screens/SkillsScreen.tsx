@@ -4,12 +4,13 @@ import { PixelSprite } from '../components/PixelArt';
 import { SpeechBubble } from '../components/SpeechBubble';
 import { GrassStrip, DirtGround } from '../components/scenery';
 import { characterSprites } from '../sprites/art';
-import { skillCategories } from '../data/content';
+import { useContent } from '../data/ContentProvider';
 import { useSoundFX } from '../sound';
 import type { GameScreenProps } from '../nav';
 
 /** Screen 5 — CHOOSE YOUR CHARACTER: one sprite per skill category. */
 export function SkillsScreen(_props: GameScreenProps) {
+  const { skillCategories } = useContent();
   const [selected, setSelected] = useState('frontend');
   const { play } = useSoundFX();
   const active =

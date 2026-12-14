@@ -3,11 +3,12 @@ import { PixelSprite } from '../components/PixelArt';
 import { PixelButton } from '../components/PixelButton';
 import { Clouds, TownStreet, BrickGround } from '../components/scenery';
 import { hero } from '../sprites/art';
-import { profile } from '../data/content';
+import { useContent } from '../data/ContentProvider';
 import type { GameScreenProps } from '../nav';
 
 /** Screen 1 — TITLE: name in giant chunky letters over a pixel town street. */
 export function TitleScreen({ goTo }: GameScreenProps) {
+  const { profile } = useContent();
   return (
     <Screen
       id="title"

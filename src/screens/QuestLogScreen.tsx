@@ -3,11 +3,13 @@ import { PixelSprite } from '../components/PixelArt';
 import { PixelBar } from '../components/Bars';
 import { Clouds, GrassStrip } from '../components/scenery';
 import { heart, coin } from '../sprites/art';
-import { profile, journey, degreeProgress } from '../data/content';
+import { degreeProgress } from '../data/content';
+import { useContent } from '../data/ContentProvider';
 import type { GameScreenProps } from '../nav';
 
 /** Screen 7 — QUEST LOG: education + journey, with HP and degree-XP bars. */
 export function QuestLogScreen(_props: GameScreenProps) {
+  const { profile, journey } = useContent();
   const prog = degreeProgress();
 
   return (

@@ -4,11 +4,12 @@ import { PixelSprite } from '../components/PixelArt';
 import { ProjectCard } from '../components/ProjectCard';
 import { Clouds, TownStreet, BrickGround } from '../components/scenery';
 import { hero } from '../sprites/art';
-import { projects } from '../data/content';
+import { useContent } from '../data/ContentProvider';
 import type { GameScreenProps } from '../nav';
 
 /** Screen 8 — LEVELS: each project is a stage on the street. */
 export function LevelsScreen(_props: GameScreenProps) {
+  const { projects } = useContent();
   const reduce = useReducedMotion();
 
   return (

@@ -2,7 +2,8 @@ import { Screen, Reveal, SectionTitle } from '../components/Screen';
 import { PixelSprite } from '../components/PixelArt';
 import { Clouds, BrickGround } from '../components/scenery';
 import { trophy, medal, mushroom } from '../sprites/art';
-import { achievements, certifications, type Achievement } from '../data/content';
+import { type Achievement } from '../data/content';
+import { useContent } from '../data/ContentProvider';
 import type { GameScreenProps } from '../nav';
 
 const ICONS: Record<Achievement['icon'], typeof trophy> = {
@@ -13,6 +14,7 @@ const ICONS: Record<Achievement['icon'], typeof trophy> = {
 
 /** Screen 9 — TROPHY ROOM: hackathons + certifications. */
 export function TrophyRoomScreen(_props: GameScreenProps) {
+  const { achievements, certifications } = useContent();
   return (
     <Screen
       id="achievements"

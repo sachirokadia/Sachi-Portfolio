@@ -5,7 +5,7 @@ import { PixelSprite } from '../components/PixelArt';
 import { PixelButton } from '../components/PixelButton';
 import { Clouds, BrickGround } from '../components/scenery';
 import { hero, coin } from '../sprites/art';
-import { EMAIL, LINKEDIN_URL, GITHUB_USERNAME } from '../data/content';
+import { useContent } from '../data/ContentProvider';
 import type { GameScreenProps } from '../nav';
 
 /**
@@ -13,6 +13,7 @@ import type { GameScreenProps } from '../nav';
  * into contact buttons. The game never really ends.
  */
 export function GameOverScreen(_props: GameScreenProps) {
+  const { contact } = useContent();
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: '-100px' });
   const reduce = useReducedMotion();
@@ -70,15 +71,15 @@ export function GameOverScreen(_props: GameScreenProps) {
 
         <Reveal className="mt-6 flex w-full max-w-xl flex-col items-center">
           <div className="flex flex-wrap justify-center gap-4">
-            <PixelButton variant="pink" href={`mailto:${EMAIL}`} sfx="coin">
+            <PixelButton variant="pink" href={`mailto:${contact.email}`} sfx="coin">
               EMAIL
             </PixelButton>
-            <PixelButton variant="blue" href={LINKEDIN_URL} newTab sfx="coin">
+            <PixelButton variant="blue" href={contact.linkedinUrl} newTab sfx="coin">
               LINKEDIN
             </PixelButton>
             <PixelButton
               variant="grey"
-              href={`https://github.com/${GITHUB_USERNAME}`}
+              href={`https://github.com/${contact.githubUsername}`}
               newTab
               sfx="coin"
             >
@@ -87,7 +88,7 @@ export function GameOverScreen(_props: GameScreenProps) {
           </div>
           <PixelButton
             variant="green"
-            href={`mailto:${EMAIL}?subject=${encodeURIComponent(
+            href={`mailto:${contact.email}?subject=${encodeURIComponent(
               'Internship opportunity for Sachi Rokadia',
             )}`}
             sfx="select"
@@ -100,7 +101,10 @@ export function GameOverScreen(_props: GameScreenProps) {
         <footer className="mt-12">
           <p className="px-title text-sm md:text-base">Thanks for playing!</p>
           <p className="mt-3 text-white/60" style={{ fontSize: 18 }}>
-            © 2026 Sachi Rokadia · Vadodara, India · Built with React + pixels
+            © 2026 Sachi Rokadia · Vadodara, India · Built with React + pixels ·{' '}
+            <a href="#/admin" className="underline-offset-4 hover:underline">
+              admin
+            </a>
           </p>
         </footer>
       </div>
