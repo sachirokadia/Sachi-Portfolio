@@ -1,10 +1,13 @@
+import { useState } from 'react';
 import { Screen, Reveal, SectionTitle } from '../components/Screen';
 import { PixelButton } from '../components/PixelButton';
+import { ResumeViewer } from '../components/ResumeViewer';
 import { Clouds, CastleMountains, GrassStrip } from '../components/scenery';
 import type { GameScreenProps } from '../nav';
 
 /** Screen 3 — MAIN MENU: START / MENU / RESUME over castle + mountains. */
 export function MenuScreen({ goTo, openMenu }: GameScreenProps) {
+  const [resumeOpen, setResumeOpen] = useState(false);
   return (
     <Screen
       id="menu"
@@ -36,17 +39,19 @@ export function MenuScreen({ goTo, openMenu }: GameScreenProps) {
           <PixelButton
             variant="orange"
             className="w-64 md:w-72"
-            href="/resume.pdf"
-            ariaLabel="View resume PDF"
+            onClick={() => setResumeOpen(true)}
+            sfx="select"
+            ariaLabel="View resume"
           >
             RESUME
           </PixelButton>
         </nav>
         <p className="mt-8 text-center text-white/80" style={{ fontSize: 22 }}>
           START jumps to the project levels · MENU lists every stage · RESUME
-          downloads the CV.
+          opens the CV right here.
         </p>
       </Reveal>
+      <ResumeViewer open={resumeOpen} onClose={() => setResumeOpen(false)} />
     </Screen>
   );
 }
