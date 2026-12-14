@@ -1,5 +1,5 @@
 import { randomBytes } from 'node:crypto';
-import { STATE_COOKIE, configured, originOf, type Req, type Res } from '../_lib';
+import { STATE_COOKIE, configured, originOf, type Req, type Res } from '../_lib.js';
 
 /** GET /api/auth/login — start the GitHub OAuth flow. */
 export default function handler(req: Req, res: Res) {

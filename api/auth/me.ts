@@ -1,4 +1,4 @@
-import { OWNER, configured, requireOwner, type Req, type Res } from '../_lib';
+import { OWNER, configured, requireOwner, type Req, type Res } from '../_lib.js';
 
 /** GET /api/auth/me — is the visitor signed in as the owner? */
 export default async function handler(req: Req, res: Res) {

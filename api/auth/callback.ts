@@ -9,7 +9,7 @@ import {
   sessionCookie,
   type Req,
   type Res,
-} from '../_lib';
+} from '../_lib.js';
 
 /** GET /api/auth/callback — finish OAuth, verify owner, set session cookie. */
 export default async function handler(req: Req, res: Res) {

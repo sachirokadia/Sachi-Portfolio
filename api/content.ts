@@ -1,4 +1,4 @@
-import { CONTENT_PATH, REPO, requireOwner, type Req, type Res } from './_lib';
+import { CONTENT_PATH, REPO, requireOwner, type Req, type Res } from './_lib.js';
 
 /**
  * /api/content — owner-only proxy for public/content.json in the repo.
