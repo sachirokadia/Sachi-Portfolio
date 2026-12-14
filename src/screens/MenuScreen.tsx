@@ -37,8 +37,8 @@ export function MenuScreen({ goTo, openMenu }: GameScreenProps) {
             variant="orange"
             className="w-64 md:w-72"
             href="/resume.pdf"
-            download="sachi-rokadia-resume.pdf"
-            ariaLabel="Download resume PDF"
+            newTab
+            ariaLabel="View resume PDF (opens in a new tab)"
           >
             RESUME
           </PixelButton>
