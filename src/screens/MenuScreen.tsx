@@ -28,7 +28,7 @@ export function MenuScreen({ goTo, openMenu }: GameScreenProps) {
           <PixelButton
             variant="pink"
             className="w-64 md:w-72"
-            onClick={() => goTo('projects')}
+            onClick={() => goTo('about')}
             sfx="select"
           >
             START
@@ -47,7 +47,7 @@ export function MenuScreen({ goTo, openMenu }: GameScreenProps) {
           </PixelButton>
         </nav>
         <p className="mt-8 text-center text-white/80" style={{ fontSize: 22 }}>
-          START jumps to the project levels · MENU lists every stage · RESUME
+          START begins at the about stage · MENU lists every stage · RESUME
           opens the CV right here.
         </p>
       </Reveal>
